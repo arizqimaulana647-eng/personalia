@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Our Memory Book — Story 📖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Quicksand:wght@400;600&family=Sacramento&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #fffcf5;
+      --border: #e0d5c1;
+      --accent: #ff8fa3;
+      --text: #5d4037;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: #d6ccc2;
+      background-image: url('https://www.transparenttextures.com/patterns/wood-pattern.png');
+      font-family: 'Quicksand', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .book-container {
+      width: 95%;
+      max-width: 900px;
+      height: 600px;
+      background: var(--paper);
+      border-radius: 5px 20px 20px 5px;
+      box-shadow: 20px 20px 60px rgba(0,0,0,0.3), inset 30px 0 50px rgba(0,0,0,0.1);
+      position: relative;
+      display: flex;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    /* Efek Jilid Tengah */
+    .book-container::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      width: 2px;
+      height: 100%;
+      background: rgba(0,0,0,0.1);
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      z-index: 10;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      height: 100%;
+      grid-template-columns: 1fr 1fr;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .page.active { display: grid; opacity: 1; }
+
+    .leaf {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to right, #fdfbf7, var(--paper));
+    }
+
+    /* Foto Portrait Besar */
+    .photo-frame {
+      width: 80%;
+      aspect-ratio: 3/4.5; /* Lebih panjang ke bawah */
+      background: white;
+      padding: 10px 10px 35px 10px;
+      box-shadow: 10px 15px 25px rgba(0,0,0,0.1);
+      position: relative;
+      border: 1px solid #eee;
+    }
+
+    /* Aksen Selotip */
+    .photo-frame::after {
+      content: "";
+      position: absolute;
+      width: 70px;
+      height: 25px;
+      background: rgba(255, 143, 163, 0.3);
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+    }
+
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Gaya Teks Narasi */
+    .narrative {
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    h1 { font-family: 'Sacramento', cursive; font-size: 3.5rem; margin: 0; color: var(--accent); }
+    h2 { font-family: 'Caveat', cursive; font-size: 2.5rem; margin-bottom: 15px; color: var(--text); }
+    
+    .story-text {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #666;
+      font-style: italic;
+    }
+
+    .controls {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 40px;
+      z-index: 20;
+    }
+
+    .btn-nav {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 22px;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 768px) {
+      .book-container { height: 90vh; flex-direction: column; overflow-y: auto; }
+      .book-container::before { display: none; }
+      .page.active { grid-template-columns: 1fr; }
+      .photo-frame { width: 70%; margin-top: 40px; }
+      .leaf { padding: 40px 20px; }
+      .narrative { margin-bottom: 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<audio id="bgm" loop>
+  <source src="badainaira.mp3" type="audio/mpeg">
+</audio>
+
+<div class="book-container">
+  
+  <div class="page active">
+    <div class="leaf">
+      <div class="photo-frame" style="transform: rotate(-2deg);">
+        <img src="foto1.jpeg">
+      </div>
+    </div>
+    <div class="leaf">
+      <div class="narrative">
+        <h1>Lembar bersama Personalia</h1>
+        <h2>Hari pertama kita bertemu</h2>
+        <p class="story-text">
+          “Hari itu kita datang dengan wajah baru dan hati yang masih asing. Tak banyak kata yang terucap, hanya senyum canggung dan sapaan singkat."
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="leaf">
+      <div class="photo-frame" style="transform: rotate(2deg);">
+        <img src="foto2.jpeg">
+      </div>
+    </div>
+    <div class="leaf">
+      <div class="narrative">
+        <h1>Chapter I</h1>
+        <h2>momen kebersamaan</h2>
+        <p class="story-text">
+          “Di tengah kesibukan dan rutinitas yang padat, selalu ada waktu di mana kita berkumpul, berbagi cerita, dan tertawa tanpa beban. Canda sederhana sering kali berubah menjadi tawa yang sulit dihentikan, menghapus lelah dan penat. Dari obrolan ringan, candaan spontan, hingga kebersamaan yang tak direncanakan semua momen itu perlahan menjadi kenangan berharga yang akan selalu kita ingat, bahkan saat waktu membawa kita ke jalan yang berbeda.”
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="leaf">
+      <div class="photo-frame" style="transform: rotate(-1.5deg);">
+        <img src="foto3.JPG">
+      </div>
+    </div>
+    <div class="leaf">
+      <div class="narrative">
+        <h1>Chapter II</h1>
+        <h2>Perjuangan bersama dalam suka dan duka</h2>
+        <p class="story-text">
+          "“Tak semua hari dipenuhi tawa,ada masalelah,kecewa,dan jatuh bangun yang harus kita hadapi bersama.Dalam suka kita saling berbagi bahagia, dalam duka kita belajar untuk saling menguatkan. Perjuangan ini mengajarkan arti kebersamaan yang sesungguhnya bahwa tidak ada langkah yang terlalu berat selama dijalani bersama, dan tidak ada masalah yang terasa sendirian ketika ada tangan dan doa yang saling menguatkan.”
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="leaf">
+      <div class="photo-frame" style="transform: rotate(1deg);">
+        <img src="foto4.JPG">
+      </div>
+    </div>
+    <div class="leaf">
+      <div class="narrative">
+        <h1>Chapter III</h1>
+        <h2>Senyum di akhir perjalanan</h2>
+        <p class="story-text">
+          "Senyum di akhir perjalanan ini bukan sekadar ekspresi, tapi sebuah cerita yang tersimpan dalam setiap langkah yang telah kita lalui bersama. Dari tawa pertama yang canggung, canda yang tak terduga, hingga perjuangan yang menguji kesabaran dan kebersamaan semua itu kini menjadi bagian dari kenangan yang tak akan pernah pudar. Senyum ini adalah ungkapan syukur atas setiap momen, dan penghargaan untuk setiap cerita."
+      </div>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="leaf">
+      <div style="font-size: 4rem; margin-bottom: 20px;">❤️</div>
+      <h2>TERIMA KASIH</h2>
+      <p class="story-text">Untuk setiap tawa, cerita, dan perjuangan yang pernah kita lalui bersama. Perpisahan ini bukan akhir, melainkan awal cerita baru.</p>
+    </div>
+    <div class="leaf">
+      <h1>The End.</h1>
+      <p style="font-family: 'Caveat', cursive; font-size: 1.8rem; color: var(--accent); margin-top: 20px;">- I will miss you and everything in it -</p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-nav" id="prevBtn" onclick="changePage(-1)" style="visibility: hidden;">Back</button>
+    <button class="btn-nav" id="nextBtn" onclick="changePage(1)">Next</button>
+  </div>
+</div>
+
+<script>
+  let current = 0;
+  const pages = document.querySelectorAll('.page');
+  const nextBtn = document.getElementById('nextBtn');
+  const prevBtn = document.getElementById('prevBtn');
+  const bgm = document.getElementById('bgm');
+
+  function changePage(step) {
+    pages[current].classList.remove('active');
+    
+    setTimeout(() => {
+      pages[current].style.display = 'none';
+      current += step;
+
+      // Loop Restart
+      if (current >= pages.length) current = 0;
+
+      pages[current].style.display = (window.innerWidth > 768) ? 'grid' : 'flex';
+      
+      setTimeout(() => {
+        pages[current].classList.add('active');
+      }, 50);
+
+      // UI Update
+      prevBtn.style.visibility = (current === 0) ? 'hidden' : 'visible';
+      nextBtn.innerText = (current === pages.length - 1) ? 'Finish' : 'Next';
+      
+      // Music Control
+      if (current === 0) {
+        bgm.pause();
+        bgm.currentTime = 0;
+      } else {
+        bgm.play().catch(() => {});
+      }
+    }, 400);
+  }
+
+  // Efek Dekorasi Berguguran
+  function createDecor() {
+    const items = ['🌸', '✨', '🍃', '🤍'];
+    const el = document.createElement('div');
+    el.innerHTML = items[Math.floor(Math.random() * items.length)];
+    el.style.position = 'fixed';
+    el.style.top = '-20px';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = '1.2rem';
+    el.style.opacity = '0.4';
+    el.style.pointerEvents = 'none';
+    el.style.transition = 'transform 5s linear, opacity 5s linear';
+    document.body.appendChild(el);
+    setTimeout(() => {
+      el.style.transform = `translateY(110vh) rotate(360deg)`;
+      el.style.opacity = '0';
+    }, 100);
+    setTimeout(() => el.remove(), 5500);
+  }
+  setInterval(createDecor, 2000);
+</script>
+
+</body>
+</html>
